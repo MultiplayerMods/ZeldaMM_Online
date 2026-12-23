@@ -1,0 +1,1121 @@
+{
+  "schema": 1,
+  "id": "zelda-mm-3ds",
+  "loopback": true,
+  "title": "Majora’s Mask 3D Online",
+  "brand": "ZELDA MM",
+  "playerLabel": { "en": "Link", "fr": "Link" },
+  "version": "1.0.0",
+  "titleId": "0004000000125600",
+  "gameVersion": "EU",
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "diagnosticControls": [
+    {
+      "kind": "readout",
+      "id": "link_detected",
+      "key": "diagnostic.pose_valid",
+      "valueType": "bool",
+      "label": { "en": "Link detected", "fr": "Link détecté" }
+    },
+    {
+      "kind": "readout",
+      "id": "scene_id",
+      "key": "diagnostic.scene",
+      "valueType": "int",
+      "label": { "en": "Scene ID", "fr": "ID de scène" }
+    }
+  ],
+  "tabs": [
+    {
+      "id": "comfort",
+      "label": {
+        "en": "Comfort",
+        "fr": "Confort"
+      },
+      "icon": "sliders",
+      "controls": [
+        {
+          "kind": "section",
+          "id": "draw_distance",
+          "label": {
+            "en": "Draw distance",
+            "fr": "Distance d’affichage"
+          },
+          "controls": [
+            {
+              "kind": "slider",
+              "id": "comfort.draw_distance",
+              "label": {
+                "en": "Draw distance",
+                "fr": "Distance d’affichage"
+              },
+              "key": "comfort.draw_distance",
+              "valueType": "float",
+              "default": 1,
+              "min": 1,
+              "max": 5,
+              "step": 0.01,
+              "format": "%.2f ×",
+              "reset": true
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "id": "item_buttons",
+          "label": {
+            "en": "Controls",
+            "fr": "Commandes"
+          },
+          "controls": [
+            {
+              "kind": "switch",
+              "id": "comfort.item_buttons",
+              "label": {
+                "en": "ZL and ZR for I and II",
+                "fr": "ZL et ZR pour I et II"
+              },
+              "description": {
+                "en": "ZL uses the item on I and ZR the one on II, as with the touch screen.",
+                "fr": "ZL utilise l’objet de I et ZR celui de II, comme l’écran tactile."
+              },
+              "key": "comfort.item_buttons",
+              "valueType": "bool",
+              "default": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "label": {
+        "en": "Synchronization",
+        "fr": "Synchronisation"
+      },
+      "icon": "sync",
+      "controls": [
+        {
+          "kind": "tabs",
+          "id": "sync_pages",
+          "label": {
+            "en": "Synchronization",
+            "fr": "Synchronisation"
+          },
+          "pages": [
+            {
+              "id": "general",
+              "label": {
+                "en": "General",
+                "fr": "Général"
+              },
+              "controls": [
+                {
+                  "kind": "section",
+                  "id": "player_names",
+                  "label": {
+                    "en": "Player names",
+                    "fr": "Noms des joueurs"
+                  },
+                  "controls": [
+                    {
+                      "kind": "switch",
+                      "id": "names.enabled",
+                      "label": {
+                        "en": "Show names above players",
+                        "fr": "Afficher les pseudos"
+                      },
+                      "key": "names.enabled",
+                      "valueType": "bool",
+                      "default": true
+                    },
+                    {
+                      "kind": "slider",
+                      "id": "names.scale",
+                      "label": {
+                        "en": "Player name text size",
+                        "fr": "Taille du texte des pseudos"
+                      },
+                      "key": "names.scale",
+                      "valueType": "float",
+                      "default": 1,
+                      "min": 0.5,
+                      "max": 3,
+                      "step": 0.01,
+                      "format": "%.2f ×"
+                    }
+                  ]
+                },
+                {
+                  "kind": "section",
+                  "id": "time",
+                  "label": {
+                    "en": "Day and time",
+                    "fr": "Jour et heure"
+                  },
+                  "controls": [
+                    {
+                      "kind": "switch",
+                      "id": "sync.time",
+                      "label": {
+                        "en": "Synchronize day and time",
+                        "fr": "Synchroniser le jour et l’heure"
+                      },
+                      "key": "sync.time",
+                      "valueType": "bool",
+                      "default": true
+                    },
+                    {
+                      "kind": "readout", "key": "diagnostic.clock_day", "valueType": "int",
+                      "label": { "en": "Day", "fr": "Jour" }
+                    },
+                    {
+                      "kind": "readout", "key": "diagnostic.clock_time", "valueType": "string",
+                      "label": { "en": "Time", "fr": "Heure" }
+                    },
+                    {
+                      "kind": "readout", "key": "diagnostic.clock_catchup", "valueType": "bool",
+                      "label": { "en": "Clock catching up", "fr": "Rattrapage de l’heure" }
+                    }
+                  ]
+                },
+                {
+                  "kind": "section",
+                  "id": "ocarina",
+                  "label": {
+                    "en": "Ocarina effects",
+                    "fr": "Effets de l’ocarina"
+                  },
+                  "controls": [
+                    {
+                      "kind": "switch",
+                      "id": "sync.songs",
+                      "label": {
+                        "en": "Synchronize ocarina effects",
+                        "fr": "Synchroniser les effets de l’ocarina"
+                      },
+                      "key": "sync.songs",
+                      "valueType": "bool",
+                      "default": true
+                    },
+                    {
+                      "kind": "checklist",
+                      "id": "primary_songs",
+                      "label": {
+                        "en": "Time songs",
+                        "fr": "Chants du temps"
+                      },
+                      "options": [
+                        {
+                          "key": "song.time",
+                          "label": {
+                            "en": "Song of Time",
+                            "fr": "Chant du Temps"
+                          },
+                          "value": 6,
+                          "default": true
+                        },
+                        {
+                          "key": "song.inverted_time",
+                          "label": {
+                            "en": "Inverted Song of Time",
+                            "fr": "Chant du Temps inverse"
+                          },
+                          "value": 12,
+                          "default": true
+                        },
+                        {
+                          "key": "song.double_time",
+                          "label": {
+                            "en": "Song of Double Time",
+                            "fr": "Chant du Temps accelere"
+                          },
+                          "value": 13,
+                          "default": true
+                        }
+                      ],
+                      "columns": 2
+                    },
+                    {
+                      "kind": "checklist",
+                      "id": "other_songs",
+                      "label": {
+                        "en": "Other songs",
+                        "fr": "Autres chants"
+                      },
+                      "options": [
+                        {
+                          "key": "song.awakening",
+                          "label": {
+                            "en": "Sonata of Awakening",
+                            "fr": "Sonate de l'Eveil"
+                          },
+                          "value": 0,
+                          "default": true
+                        },
+                        {
+                          "key": "song.goron_lullaby",
+                          "label": {
+                            "en": "Goron Lullaby",
+                            "fr": "Berceuse des Gorons"
+                          },
+                          "value": 1,
+                          "default": true
+                        },
+                        {
+                          "key": "song.bossa_nova",
+                          "label": {
+                            "en": "New Wave Bossa Nova",
+                            "fr": "Bossa Nova des Flots"
+                          },
+                          "value": 2,
+                          "default": true
+                        },
+                        {
+                          "key": "song.elegy",
+                          "label": {
+                            "en": "Elegy of Emptiness",
+                            "fr": "Hymne du Vide"
+                          },
+                          "value": 3,
+                          "default": true
+                        },
+                        {
+                          "key": "song.oath",
+                          "label": {
+                            "en": "Oath to Order",
+                            "fr": "Ode de l'Appel"
+                          },
+                          "value": 4,
+                          "default": true
+                        },
+                        {
+                          "key": "song.healing",
+                          "label": {
+                            "en": "Song of Healing",
+                            "fr": "Chant de l'Apaisement"
+                          },
+                          "value": 7,
+                          "default": false
+                        },
+                        {
+                          "key": "song.epona",
+                          "label": {
+                            "en": "Epona’s Song",
+                            "fr": "Chant d'Epona"
+                          },
+                          "value": 8,
+                          "default": false
+                        },
+                        {
+                          "key": "song.soaring",
+                          "label": {
+                            "en": "Song of Soaring",
+                            "fr": "Chant de l'Envol"
+                          },
+                          "value": 9,
+                          "default": true
+                        },
+                        {
+                          "key": "song.storms",
+                          "label": {
+                            "en": "Song of Storms",
+                            "fr": "Chant des Tempetes"
+                          },
+                          "value": 10,
+                          "default": true
+                        }
+                      ],
+                      "columns": 2
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "enemies",
+              "label": {
+                "en": "Enemies",
+                "fr": "Ennemis"
+              },
+              "controls": [
+                {
+                  "kind": "switch",
+                  "id": "sync.enemies",
+                  "label": {
+                    "en": "Synchronize enemy health",
+                    "fr": "Synchroniser la vie des ennemis"
+                  },
+                  "key": "sync.enemies",
+                  "valueType": "bool",
+                  "default": true
+                },
+                {
+                  "kind": "readout", "key": "diagnostic.enemy_count", "valueType": "int",
+                  "label": { "en": "Tracked enemies", "fr": "Ennemis suivis" }
+                },
+                {
+                  "kind": "readout", "key": "diagnostic.enemy_deaths", "valueType": "int",
+                  "label": { "en": "Synchronized deaths", "fr": "Morts synchronisées" }
+                },
+                {
+                  "kind": "checklist",
+                  "id": "enemy_families",
+                  "label": {
+                    "en": "Enemies",
+                    "fr": "Ennemis"
+                  },
+                  "options": [
+                    {
+                      "key": "enemy.chuchu",
+                      "label": {
+                        "en": "ChuChu (slimes)",
+                        "fr": "ChuChu (slimes)"
+                      },
+                      "value": 0,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.dodongo",
+                      "label": {
+                        "en": "Dodongo (fire-breathing lizards)",
+                        "fr": "Dodongo (lezards cracheurs de feu)"
+                      },
+                      "value": 1,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.keese",
+                      "label": {
+                        "en": "Keese (bats)",
+                        "fr": "Keese (chauves-souris)"
+                      },
+                      "value": 2,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.tektite",
+                      "label": {
+                        "en": "Tektite (jumping spiders)",
+                        "fr": "Tektite (araignees sauteuses)"
+                      },
+                      "value": 3,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.deku_baba",
+                      "label": {
+                        "en": "Deku Baba (carnivorous and withered plants)",
+                        "fr": "Deku Baba (plantes carnivores et fanees)"
+                      },
+                      "value": 4,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.wallmaster",
+                      "label": {
+                        "en": "Wallmaster (ceiling hands)",
+                        "fr": "Wallmaster (mains tombant du plafond)"
+                      },
+                      "value": 5,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.bubble",
+                      "label": {
+                        "en": "Bubble (blue and red flying skulls)",
+                        "fr": "Bubble (cranes volants bleus et rouges)"
+                      },
+                      "value": 6,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.redead",
+                      "label": {
+                        "en": "ReDead / Gibdo (undead and mummies)",
+                        "fr": "Redead / Gibdo (morts-vivants et momies)"
+                      },
+                      "value": 7,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.leever",
+                      "label": {
+                        "en": "Leever (burrowing monsters)",
+                        "fr": "Leever (creatures enfouies dans le sol)"
+                      },
+                      "value": 8,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.octorok",
+                      "label": {
+                        "en": "Octorok (rock-spitting octopuses)",
+                        "fr": "Octorok (poulpes cracheurs de pierres)"
+                      },
+                      "value": 9,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.peahat",
+                      "label": {
+                        "en": "Peahat (flying plants and larvae)",
+                        "fr": "Peahat (plantes helices et larves)"
+                      },
+                      "value": 10,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.dinolfos",
+                      "label": {
+                        "en": "Dinolfos (lizard warriors)",
+                        "fr": "Dinolfos (lezards guerriers)"
+                      },
+                      "value": 11,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.skulltula",
+                      "label": {
+                        "en": "Skulltula (hanging spiders)",
+                        "fr": "Skulltula (araignees suspendues)"
+                      },
+                      "value": 12,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.death_armos",
+                      "label": {
+                        "en": "Death Armos (flying statues)",
+                        "fr": "Armos de la Mort (statues volantes)"
+                      },
+                      "value": 13,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.armos",
+                      "label": {
+                        "en": "Armos (living statues)",
+                        "fr": "Armos (statues animees)"
+                      },
+                      "value": 14,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.mad_scrub",
+                      "label": {
+                        "en": "Mad Scrub (nut-spitting Deku)",
+                        "fr": "Peste Mojo (cracheurs de noix)"
+                      },
+                      "value": 15,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.beamos",
+                      "label": {
+                        "en": "Beamos (laser statues)",
+                        "fr": "Sentinelle (statue laser)"
+                      },
+                      "value": 17,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.floormaster",
+                      "label": {
+                        "en": "Floormaster (splitting hands)",
+                        "fr": "Floormaster (mains qui se divisent)"
+                      },
+                      "value": 18,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.gold_skulltula",
+                      "label": {
+                        "en": "Gold Skulltula (token spiders)",
+                        "fr": "Skulltula doree (araignees a jeton)"
+                      },
+                      "value": 19,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.shellblade",
+                      "label": {
+                        "en": "Shellblade (hostile clams)",
+                        "fr": "Coquillos (coquillages hostiles)"
+                      },
+                      "value": 20,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.like_like",
+                      "label": {
+                        "en": "Like Like (equipment swallowers)",
+                        "fr": "Like Like (avaleurs d equipement)"
+                      },
+                      "value": 22,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.freezard",
+                      "label": {
+                        "en": "Freezard (ice-breathing creatures)",
+                        "fr": "Freezard (souffleurs de glace)"
+                      },
+                      "value": 23,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.wolfos",
+                      "label": {
+                        "en": "Wolfos (wolf warriors)",
+                        "fr": "Wolfos (loups guerriers)"
+                      },
+                      "value": 24,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.stalchild",
+                      "label": {
+                        "en": "Stalchild (small skeletons)",
+                        "fr": "Stalchild (petits squelettes)"
+                      },
+                      "value": 25,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.guay",
+                      "label": {
+                        "en": "Guay (hostile crows)",
+                        "fr": "Guay (corbeaux hostiles)"
+                      },
+                      "value": 26,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.dragonfly",
+                      "label": {
+                        "en": "Dragonfly (electric insects)",
+                        "fr": "Libellule (insectes electriques)"
+                      },
+                      "value": 27,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.garo",
+                      "label": {
+                        "en": "Garo (ghost ninjas)",
+                        "fr": "Garo (ninjas fantomes)"
+                      },
+                      "value": 28,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.desbreko",
+                      "label": {
+                        "en": "Desbreko (giant skeletal fish)",
+                        "fr": "Desbreko (poissons squelettes geants)"
+                      },
+                      "value": 30,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.dragon_baba",
+                      "label": {
+                        "en": "Dragon Baba (dragon-headed plants)",
+                        "fr": "Baba dragon (plantes a tete de dragon)"
+                      },
+                      "value": 31,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.bad_bat",
+                      "label": {
+                        "en": "Bad Bat (large bats)",
+                        "fr": "Bad Bat (grandes chauves-souris)"
+                      },
+                      "value": 32,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.boe",
+                      "label": {
+                        "en": "Boe (black and white creatures)",
+                        "fr": "Boe (petites boules noires et blanches)"
+                      },
+                      "value": 33,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.real_bombchu",
+                      "label": {
+                        "en": "Real Bombchu (explosive rats)",
+                        "fr": "Rat teigneux (rats explosifs)"
+                      },
+                      "value": 34,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.skullfish",
+                      "label": {
+                        "en": "Skullfish and piranhas",
+                        "fr": "Poissons squelettes et piranhas"
+                      },
+                      "value": 35,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.eyegore",
+                      "label": {
+                        "en": "Eyegore (one-eyed golems)",
+                        "fr": "Eyegore (golems a oeil unique)"
+                      },
+                      "value": 37,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.big_octorok",
+                      "label": {
+                        "en": "Giant Octorok (passage blockers)",
+                        "fr": "Octorok geant (bloque les passages)"
+                      },
+                      "value": 38,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.snapper",
+                      "label": {
+                        "en": "Snapper (spinning turtles)",
+                        "fr": "Snapper (tortues tournoyantes)"
+                      },
+                      "value": 39,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.dexihand",
+                      "label": {
+                        "en": "Dexihand (underwater arms)",
+                        "fr": "Dexihand (bras aquatiques)"
+                      },
+                      "value": 40,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.eeno",
+                      "label": {
+                        "en": "Eeno (snow creatures)",
+                        "fr": "Eeno (bonshommes de neige)"
+                      },
+                      "value": 41,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.poe_sisters",
+                      "label": {
+                        "en": "Poe Sisters (Ikana quest ghosts)",
+                        "fr": "Soeurs Poe (fantomes de la quete Ikana)"
+                      },
+                      "value": 42,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.hiploop",
+                      "label": {
+                        "en": "Hiploop (masked beetles)",
+                        "fr": "Hiploop (scarabees a masque)"
+                      },
+                      "value": 43,
+                      "default": true
+                    },
+                    {
+                      "key": "enemy.poe",
+                      "label": {
+                        "en": "Poe and Big Poe (lantern ghosts)",
+                        "fr": "Poe et Grand Poe (fantomes a lanterne)"
+                      },
+                      "value": 44,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.alien",
+                      "label": {
+                        "en": "Invaders (ranch aliens)",
+                        "fr": "Envahisseurs (aliens du ranch)"
+                      },
+                      "value": 45,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.bee",
+                      "label": {
+                        "en": "Hostile bees",
+                        "fr": "Abeilles hostiles"
+                      },
+                      "value": 46,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.deep_python",
+                      "label": {
+                        "en": "Deep Python (Pinnacle Rock serpents)",
+                        "fr": "Python abyssal (serpents des Pinnacles)"
+                      },
+                      "value": 47,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.gerudo_pirate",
+                      "label": {
+                        "en": "Gerudo pirates (combat guards)",
+                        "fr": "Pirates Gerudo (gardiennes en combat)"
+                      },
+                      "value": 49,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.chasing_gibdo",
+                      "label": {
+                        "en": "Chasing Gibdo (Ikana Well)",
+                        "fr": "Gibdo poursuivants (puits Ikana)"
+                      },
+                      "value": 50,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.moths",
+                      "label": {
+                        "en": "Moth swarms",
+                        "fr": "Nuees de papillons de nuit"
+                      },
+                      "value": 51,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.rupee_guay",
+                      "label": {
+                        "en": "Rupee Guay (rupee routes)",
+                        "fr": "Guay a rubis (parcours de rubis)"
+                      },
+                      "value": 52,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.takkuri",
+                      "label": {
+                        "en": "Takkuri (equipment-stealing bird)",
+                        "fr": "Takkuri (oiseau voleur d equipement)"
+                      },
+                      "value": 53,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.bio_baba",
+                      "label": {
+                        "en": "Bio Deku Baba (aquatic plant)",
+                        "fr": "Bio Deku Baba (plante aquatique)"
+                      },
+                      "value": 63,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    }
+                  ],
+                  "columns": 2
+                },
+                {
+                  "kind": "checklist",
+                  "id": "boss_families",
+                  "label": {
+                    "en": "Bosses and minibosses",
+                    "fr": "Boss et mini-boss"
+                  },
+                  "options": [
+                    {
+                      "key": "enemy.gekko_snapper",
+                      "label": {
+                        "en": "Gekko and Snapper (mini-boss)",
+                        "fr": "Gekko et Snapper (mini-boss)"
+                      },
+                      "value": 54,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.gomess",
+                      "label": {
+                        "en": "Gomess (reaper and bats)",
+                        "fr": "Gomess (faucheuse et chauves-souris)"
+                      },
+                      "value": 55,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.gekko_slime",
+                      "label": {
+                        "en": "Gekko and giant slime (mini-boss)",
+                        "fr": "Gekko et gelee geante (mini-boss)"
+                      },
+                      "value": 56,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.iron_knuckle",
+                      "label": {
+                        "en": "Iron Knuckle (armored knight)",
+                        "fr": "Hache-Viande (chevalier en armure)"
+                      },
+                      "value": 57,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.igos",
+                      "label": {
+                        "en": "Igos du Ikana and his guards",
+                        "fr": "Igos du Ikana et ses deux gardes"
+                      },
+                      "value": 58,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.odolwa",
+                      "label": {
+                        "en": "Odolwa (jungle warrior)",
+                        "fr": "Odolwa (guerrier de la jungle)"
+                      },
+                      "value": 59,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.twinmold",
+                      "label": {
+                        "en": "Twinmold (giant worms)",
+                        "fr": "Twinmold (vers geants)"
+                      },
+                      "value": 60,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.gyorg",
+                      "label": {
+                        "en": "Gyorg (giant fish)",
+                        "fr": "Gyorg (poisson geant)"
+                      },
+                      "value": 61,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.wart",
+                      "label": {
+                        "en": "Wart (giant eye and bubbles)",
+                        "fr": "Wart (oeil geant et bulles)"
+                      },
+                      "value": 62,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.majora",
+                      "label": {
+                        "en": "Majora (Mask, Incarnation and Wrath)",
+                        "fr": "Majora (masque, incarnation et colere)"
+                      },
+                      "value": 16,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.wizzrobe",
+                      "label": {
+                        "en": "Wizzrobe (fire and ice sorcerer)",
+                        "fr": "Sorcier (mage de feu ou de glace)"
+                      },
+                      "value": 21,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.garo_master",
+                      "label": {
+                        "en": "Garo Master (mini-boss)",
+                        "fr": "Maitre Garo (mini-boss)"
+                      },
+                      "value": 29,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.goht",
+                      "label": {
+                        "en": "Goht (mechanical bull)",
+                        "fr": "Goht (taureau mecanique)"
+                      },
+                      "value": 48,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    },
+                    {
+                      "key": "enemy.keeta",
+                      "label": {
+                        "en": "Captain Keeta (giant skeleton)",
+                        "fr": "Capitaine Keeta (squelette geant)"
+                      },
+                      "value": 36,
+                      "default": false,
+                      "description": {
+                        "en": "Off by default: phased combat, quest or special mechanic.",
+                        "fr": "Desactive par defaut : combat a phases, quete ou mecanique speciale."
+                      }
+                    }
+                  ],
+                  "columns": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
